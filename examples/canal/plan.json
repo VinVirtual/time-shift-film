@@ -1,0 +1,28 @@
+{
+  "title": "Lock Lane, 1900 to 2100",
+  "seed": 7,
+  "seconds": 10,
+  "fps": 24,
+  "size": [960, 540],
+  "place": { "type": "canal", "width": 13, "side": 8, "length": 112, "bridge": 36, "landmark": 36 },
+  "eras": [
+    { "name": "1900", "style": "brick", "look": "misty-morning", "traffic": { "barge": 0 } },
+    { "name": "today", "style": "modern", "look": "clear-noon", "props": { "tourboat": 0 } },
+    { "name": "2100", "style": "garden", "look": "golden-evening" }
+  ],
+  "changes": [
+    { "start": 1.5, "seconds": 3.0, "shape": "front", "from": [0, -4], "direction": [0, 1] },
+    { "start": 5.7, "seconds": 3.3, "shape": "radius", "from": [0, 40], "leave": "dissolve", "enter": "rise" }
+  ],
+  "camera": {
+    "points": [[1.6, -8, -0.3], [1.0, 10, -0.2], [0.2, 35, -0.3], [-0.6, 47, 1.6], [-1.4, 57, 7.5]],
+    "look": [[-0.5, 40, 3.5], [0, 60, 4.5], [0, 85, 6], [0, 110, 8], [0.4, 124, 10]],
+    "lens": 26,
+    "pace": [[0, 0.4], [0.2, 1], [0.75, 1], [1, 0.3]],
+    "clearance": 0.8
+  },
+  "movers": [
+    { "kind": "barge", "era": "1900", "path": [[-2.9, 27, -1.6], [-2.9, -34, -1.6]], "speed": 1.4, "offset": 6 }
+  ],
+  "render": { "samples": 24 }
+}

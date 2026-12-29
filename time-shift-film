@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# time-shift-film: run "time-shift-film --help"
+set -euo pipefail
+here="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+py="${TIME_SHIFT_PYTHON:-}"
+if [ -z "$py" ]; then
+  if [ -x "$here/.venv/bin/python" ]; then py="$here/.venv/bin/python"; else py=python3; fi
+fi
+# -I keeps Python from loading modules out of the current folder.
+exec "$py" -I -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from timeshift.cli import main; sys.exit(main())' "$here" "$@"

@@ -1,0 +1,23 @@
+{
+  "title": "Clock square, round and round",
+  "seed": 11,
+  "seconds": 6,
+  "fps": 24,
+  "size": [480, 480],
+  "loop": true,
+  "place": { "type": "square", "length": 56, "side": 13, "landmark": 25 },
+  "eras": [
+    { "name": "1900", "style": "brick", "look": { "preset": "snowfall" }, "ground": "cobble" },
+    { "name": "2100", "style": "garden", "look": { "preset": "clear-noon", "haze": 0.2 }, "ground": "garden" }
+  ],
+  "changes": [
+    { "start": 0.9, "seconds": 2.0, "shape": "radius", "from": [0, 0], "leave": "fold" },
+    { "start": 3.7, "seconds": 2.1, "shape": "sequence" }
+  ],
+  "camera": {
+    "points": [[17, 0, 13], [0, 17, 13], [-17, 0, 13], [0, -17, 13]],
+    "look": [0, 0, 7],
+    "lens": 22
+  },
+  "render": { "samples": 16 }
+}

@@ -1,0 +1,8 @@
+.venv/
+.scratch/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.blend
+*.blend1
+work/
