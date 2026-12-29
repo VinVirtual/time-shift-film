@@ -29,16 +29,16 @@ COLOURS = ("sun_color", "sky_zenith", "sky_horizon", "cloud_color", "haze_color"
 _BASE: dict[str, Any] = {
     "sun_elevation": 40.0, "sun_azimuth": 210.0, "sun_strength": 4.0, "sun_size": 0.8, "sky_strength": 1.0,
     "cloud": 0.35, "haze": 0.15, "wet": 0.0, "lamps": 0.0, "windows": 0.25, "rain": 0.0, "snow": 0.0, "petals": 0.0,
-    "exposure": 0.0, "sun_color": [1.0, 0.93, 0.83], "sky_zenith": [0.10, 0.24, 0.55], "sky_horizon": [0.50, 0.66, 0.85],
+    "exposure": 0.55, "sun_color": [1.0, 0.93, 0.83], "sky_zenith": [0.10, 0.24, 0.55], "sky_horizon": [0.50, 0.66, 0.85],
     "cloud_color": [0.95, 0.95, 0.97], "haze_color": [0.55, 0.67, 0.82], "water_color": [0.025, 0.05, 0.045],
 }
 
 PRESETS: dict[str, dict[str, Any]] = {
     "misty-morning": {
-        "sun_elevation": 13.0, "sun_azimuth": 38.0, "sun_strength": 3.2, "sun_size": 2.5, "sky_strength": 0.8, "cloud": 0.35,
-        "haze": 0.62, "wet": 0.55, "lamps": 0.7, "windows": 0.6, "sun_color": [1.0, 0.74, 0.46],
-        "sky_zenith": [0.27, 0.33, 0.42], "sky_horizon": [0.88, 0.68, 0.48], "cloud_color": [0.95, 0.82, 0.68],
-        "haze_color": [0.80, 0.63, 0.46], "water_color": [0.035, 0.036, 0.022]},
+        "sun_elevation": 15.0, "sun_azimuth": 52.0, "sun_strength": 4.5, "sun_size": 2.5, "sky_strength": 0.8, "cloud": 0.35,
+        "haze": 0.34, "wet": 0.55, "lamps": 0.8, "windows": 0.7, "exposure": 0.72, "sun_color": [1.0, 0.76, 0.50],
+        "sky_zenith": [0.24, 0.34, 0.50], "sky_horizon": [0.92, 0.74, 0.55], "cloud_color": [1.0, 0.86, 0.72],
+        "haze_color": [0.72, 0.64, 0.56], "water_color": [0.035, 0.036, 0.022]},
     "clear-noon": {
         "sun_elevation": 47.0, "sun_azimuth": 145.0, "sun_strength": 4.6, "sun_size": 0.6, "sky_strength": 0.95, "cloud": 0.45,
         "haze": 0.13, "windows": 0.12, "sky_zenith": [0.07, 0.20, 0.52], "sky_horizon": [0.42, 0.62, 0.86]},
@@ -55,10 +55,10 @@ PRESETS: dict[str, dict[str, Any]] = {
         "windows": 0.6, "snow": 0.8, "sky_zenith": [0.50, 0.55, 0.63], "sky_horizon": [0.72, 0.76, 0.81],
         "cloud_color": [0.78, 0.81, 0.86], "haze_color": [0.70, 0.75, 0.80]},
     "golden-evening": {
-        "sun_elevation": 17.0, "sun_azimuth": 318.0, "sun_strength": 4.8, "sun_size": 1.0, "sky_strength": 0.85, "cloud": 0.5,
-        "haze": 0.24, "lamps": 0.45, "windows": 0.5, "petals": 0.35, "sun_color": [1.0, 0.70, 0.40],
-        "sky_zenith": [0.12, 0.27, 0.50], "sky_horizon": [0.95, 0.72, 0.48], "cloud_color": [1.0, 0.80, 0.62],
-        "haze_color": [0.86, 0.70, 0.50], "water_color": [0.015, 0.055, 0.045]},
+        "sun_elevation": 25.0, "sun_azimuth": 212.0, "sun_strength": 6.0, "sun_size": 1.0, "sky_strength": 0.85, "cloud": 0.5,
+        "haze": 0.12, "lamps": 0.45, "windows": 0.45, "exposure": 0.6, "petals": 0.35, "sun_color": [1.0, 0.74, 0.46],
+        "sky_zenith": [0.09, 0.25, 0.55], "sky_horizon": [0.80, 0.72, 0.62], "cloud_color": [1.0, 0.86, 0.72],
+        "haze_color": [0.76, 0.69, 0.60], "water_color": [0.015, 0.055, 0.045]},
 }
 
 

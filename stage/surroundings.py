@@ -39,11 +39,12 @@ def _asphalt(t: Tree, spot, band, g):
 def _garden(t: Tree, spot, band, g):
     blade = t.noise(spot, 16.0, 4.0, 0.75)
     patch = t.noise(spot, 0.5, 3.0)
-    grass = t.mix(t.ramp(blade, 0.3, 0.7), (0.035, 0.075, 0.014), (0.13, 0.20, 0.045))
+    grass = t.mix(t.ramp(blade, 0.3, 0.7), (0.065, 0.115, 0.022), (0.17, 0.26, 0.06))
     grass = t.mix(t.ramp(patch, 0.45, 0.75, 0.0, 0.6), grass, (0.16, 0.18, 0.055))
     pavers, gap = t.bricks(spot, (0.48, 0.41, 0.31), (0.40, 0.34, 0.26), (0.10, 0.12, 0.05), 0.5, 0.25, 0.02)
     wander = t.add(band, t.mul(t.sub(t.noise(spot, 0.09, 1.0), 0.5), 3.2))
-    path = t.mul(t.over(wander, 1.5), t.under(wander, 4.6))
+    ring = t.math("PINGPONG", t.sub(wander, 3.05), 4.6)    # a path along the houses, and again further out
+    path = t.under(ring, 1.5)
     return t.mix(path, grass, pavers), 0.85, t.mix(path, t.mul(blade, 2.5), t.sub(1.0, gap))
 
 
@@ -181,12 +182,13 @@ def weather_material(kind: str):
     mat.node_tree.nodes.clear()
     t = Tree(mat.node_tree)
     if kind == "petals":
-        shader = t.blend(0.4, t.shiny((0.80, 0.52, 0.42), 0.7), t.shader("ShaderNodeBsdfTranslucent", Color=(0.95, 0.66, 0.5)))
+        shader = t.blend(0.4, t.shiny((0.80, 0.52, 0.42), 0.7, glow=(1.0, 0.62, 0.5), glow_strength=0.45), t.shader("ShaderNodeBsdfTranslucent", Color=(0.95, 0.66, 0.5)))
     elif kind == "snow":
-        shader = t.shiny((0.85, 0.87, 0.9), 0.8)
+        shader = t.shiny((0.85, 0.87, 0.9), 0.8, glow=(0.9, 0.93, 1.0), glow_strength=0.75)
     else:
         shader = t.blend(0.35, t.shader("ShaderNodeBsdfTransparent"), t.shiny((0.7, 0.75, 0.8), 0.2))
     mat.node_tree.links.new(shader, t.node("ShaderNodeOutputMaterial").inputs["Surface"])
+    mat.cycles.emission_sampling = "NONE"
     return mat
 
 

@@ -35,8 +35,8 @@ def finish_group(eaten: bool):
         level = t.add(t.mul(t.ramp(t.noise(snapped, 0.55, 3.0, 0.55), 0.24, 0.76, soft=False), 0.76), t.mul(t.white(snapped), 0.22))
         level = t.add(level, 0.01)
         gone = t.sub(1.0, here)
-        edge = t.mul(t.under(level, t.add(gone, 0.045)), t.over(gone, 0.0))
-        shader = t.blend(edge, shader, t.shader("ShaderNodeEmission", Color=(1.0, 0.72, 0.38), Strength=1.7))
+        edge = t.mul(t.under(level, t.add(gone, 0.014)), t.over(gone, 0.0))
+        shader = t.blend(edge, shader, t.shader("ShaderNodeEmission", Color=(1.0, 0.55, 0.24), Strength=0.4))
         shader = t.blend(t.over(gone, level), shader, t.shader("ShaderNodeBsdfTransparent"))
     group.links.new(shader, t.node("NodeGroupOutput").inputs[0])
     return group
@@ -201,8 +201,8 @@ def _room(lit):
         t = p.t
         if not lit:
             return t.shiny((0.035, 0.032, 0.03), 0.9)
-        n = t.ramp(t.noise(p.spot, 1.7, 2.0), 0.3, 0.7, 0.35, 1.2)
-        return t.shiny((0.25, 0.19, 0.12), 0.9, glow=(1.0, 0.62, 0.28), glow_strength=t.mul(t.mul(n, p.g["windows"]), 3.2))
+        n = t.ramp(t.noise(p.spot, 1.7, 2.0), 0.2, 0.8, 0.75, 1.1)
+        return t.shiny((0.25, 0.19, 0.12), 0.9, glow=(1.0, 0.62, 0.28), glow_strength=t.mul(t.mul(n, p.g["windows"]), 2.2))
     return make
 
 
@@ -228,7 +228,7 @@ def _soft(colour, grain=6.0):
 def _copper(p: Paint):
     t = p.t
     n = t.ramp(t.noise(t.vec("MULTIPLY", p.spot, (1.0, 1.0, 0.3)), 0.9, 4.0), 0.3, 0.7)
-    return t.shiny(p.color or t.mix(n, (0.10, 0.25, 0.20), (0.20, 0.40, 0.32)), 0.65)
+    return t.shiny(p.color or t.mix(n, (0.045, 0.135, 0.105), (0.10, 0.23, 0.18)), 0.65)
 
 
 def _pool(p: Paint):
@@ -256,10 +256,10 @@ RECIPES = {
     "canvas": _paint((0.52, 0.45, 0.34), 0.95), "curtain": _paint((0.58, 0.54, 0.47), 0.95),
     "cloth": _cloth([(0.05, 0.055, 0.08), (0.16, 0.09, 0.06), (0.10, 0.12, 0.10), (0.24, 0.20, 0.16), (0.30, 0.10, 0.07), (0.06, 0.13, 0.19), (0.42, 0.36, 0.26)]),
     "cloth_dark": _cloth([(0.02, 0.02, 0.025), (0.05, 0.035, 0.028), (0.03, 0.04, 0.06)]),
-    "leaf": _leaf([(0.055, 0.13, 0.025), (0.08, 0.155, 0.03), (0.04, 0.105, 0.03), (0.105, 0.17, 0.04)]),
+    "leaf": _leaf([(0.11, 0.21, 0.035), (0.15, 0.25, 0.045), (0.085, 0.175, 0.045), (0.19, 0.27, 0.06)]),
     "leaf_autumn": _leaf([(0.24, 0.12, 0.022), (0.30, 0.085, 0.02), (0.16, 0.13, 0.03), (0.32, 0.17, 0.03)]),
     "flower": _flower, "glass": _glass(False), "glass_clear": _glass(True), "room": _room(False), "room_lit": _room(True), "lamp": _lamp,
-    "solar": _solar, "grass": _soft((0.075, 0.14, 0.03), 5.0), "soil": _soft((0.05, 0.035, 0.022)), "gravel": _soft((0.22, 0.21, 0.19), 12.0),
+    "solar": _solar, "grass": _soft((0.12, 0.20, 0.045), 5.0), "soil": _soft((0.05, 0.035, 0.022)), "gravel": _soft((0.22, 0.21, 0.19), 12.0),
     "copper": _copper, "pool": _pool, "rotor": _rotor,
 }
 

@@ -249,7 +249,7 @@ def set_render(scene, job: dict) -> None:
     c.diffuse_bounces = min(2, job["bounces"])
     c.glossy_bounces = min(3, job["bounces"])
     c.transmission_bounces = 2
-    c.transparent_max_bounces = 12
+    c.transparent_max_bounces = 32
     c.volume_bounces = 0
     c.caustics_reflective = c.caustics_refractive = False
     c.sample_clamp_indirect = 3.0
