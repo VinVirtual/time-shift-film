@@ -55,24 +55,24 @@ $T video my-film --out film.mp4
 
 ![Twelve sketches of the canal shot](examples/canal/sketch.png)
 
-*What `sketch` draws. @SKETCH@*
+*What `sketch` draws. These twelve took 13 seconds.*
 
 ## A plan
 
 ```json
 {
-  "seconds": 10,
-  "place": { "type": "canal", "length": 112, "bridge": 36 },
+  "seconds": 9,
+  "place": { "type": "canal", "length": 112, "bridge": 36, "landmark": 36 },
   "eras": [
     { "name": "1900",  "style": "brick",  "look": "misty-morning" },
     { "name": "today", "style": "modern", "look": "clear-noon" },
     { "name": "2100",  "style": "garden", "look": "golden-evening" }
   ],
   "changes": [
-    { "start": 1.5, "seconds": 3.0, "shape": "front",  "from": [0, -4] },
-    { "start": 5.7, "seconds": 3.3, "shape": "radius", "from": [0, 40] }
+    { "start": 1.2, "seconds": 2.9, "shape": "front",  "from": [0, -4] },
+    { "start": 5.0, "seconds": 3.1, "shape": "radius", "from": [0, 40] }
   ],
-  "camera": { "points": [[1.6, -8, -0.3], [1.0, 10, -0.2], [0.2, 35, -0.3], [-0.6, 47, 1.6], [-1.4, 57, 7.5]] }
+  "camera": { "points": [[1.4, -5, -0.3], [1.0, 10, -0.2], [0.2, 35, -0.3], [-0.6, 47, 1.6], [-1.4, 57, 7.5]] }
 }
 ```
 
@@ -89,7 +89,15 @@ Every field, with its default, is in [references/plan.md](references/plan.md). Y
 
 ## Render time
 
-@TIMES@
+Measured while making the examples, on a 16-core desktop where Blender was held to three threads and slowed down when the machine got warm:
+
+| | Size | Samples | Frames | Seconds a frame | Total |
+|---|---|---|---|---|---|
+| `examples/canal` | 768x432 | 16 | 216 | 39 | 2 h 21 min |
+| `examples/square` | 400x400 | 12 | 128 | 11 | 24 min |
+| The still above | 1536x864 | 32 | 1 | 239 | 4 min |
+
+Building the scene adds 5 to 15 seconds to each batch.
 
 Rendering is always Cycles on the CPU, with few samples, a denoiser and three threads. There is no GPU switch. Set `render.threads` higher if your machine stays cool. `TIME_SHIFT_WRAP="nice -n 10"` puts any command in front of the heavy work.
 
@@ -115,7 +123,7 @@ Rendering is always Cycles on the CPU, with few samples, a denoiser and three th
 ./time-shift-film test
 ```
 
-@TESTS@ They cover the easing, the curve and its speed, that every object is fully old before and fully new after, that the same seed gives the same town, that a loop closes, the clearance maths, the plan checker, resuming after a stop and the command line. They use a stand-in for Blender. The real scene script is not covered by them: it was checked by rendering the examples.
+177 tests with pytest, about 35 seconds. They cover the easing, the curve and its speed, that every object is fully old before and fully new after, that the same seed gives the same town, that a loop closes, the clearance maths, the plan checker, resuming after a stop and the command line. They use a stand-in for Blender. The real scene script is not covered by them: it was checked by rendering the examples.
 
 ## Licence
 

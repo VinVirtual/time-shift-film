@@ -19,7 +19,7 @@ Units are metres, seconds and degrees. `+y` is forward, `+x` is right, `+z` is u
 | `type` | What you get | Camera room |
 |---|---|---|
 | `canal` | Water along +y between two quays, a stone bridge, a clock tower at the far end | `x` within the water, `y` from about -10 to `length` |
-| `street` | A road along +y, a clock tower at the far end | `x` within the road |
+| `street` | A road along +y, a clock tower at the far end | `x` within the road. Traffic drives there too: see `traffic` |
 | `square` | Four rows of houses round a square, a clock tower in the middle | Round the tower |
 
 `width` (water or road), `side` (quay or pavement depth), `length` (for a square: its side), `lots` `[narrowest, widest]`, `bridge` (its y, or `null`), `landmark` (tower height, or `null`). The bridge and the tower stay through every era. That gives the eye something to hold on to.

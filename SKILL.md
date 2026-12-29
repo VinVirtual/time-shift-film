@@ -1,6 +1,6 @@
 ---
 name: time-shift-film
-description: Make one continuous 3D shot in which the same place changes era while the camera keeps moving, for example a canal street in 1900 turning into today and then into a green future. The world itself changes in 3D (old buildings crumble along a noisy edge, sink or fold while new ones rise), it is not a cross-fade of two videos. Written as a small JSON plan, checked early, drawn as a quick sketch without Blender, then rendered by Blender in the background on the CPU in batches that can stop and go on, and joined into an MP4. Includes seeded buildings, trees, people, boats, cars and drones, light and sky that blend between eras, and seamless loops. Use whenever the user wants a time-travel shot, a then-and-now or past-to-future video, a street or town morphing through the years, a "same place 100 years later" clip, a city transformation or era transition in Blender, or a looping 3D background that changes.
+description: Make one continuous 3D shot in which the same place changes era while the camera keeps moving, for example a canal street in 1900 turning into today and then into a green future. The world itself changes in 3D (old buildings crumble along a noisy edge, sink or fold while new ones rise), it is not a cross-fade of two videos. Written as a small JSON plan, checked early, drawn as a quick sketch without Blender, then rendered by Blender in the background on the CPU in batches that can stop and go on, and joined into an MP4. Includes seeded buildings, trees, people, boats, cars and drones, light and sky that blend between eras, and clean loops. Use whenever the user wants a time-travel shot, a then-and-now or past-to-future video, a street or town morphing through the years, a "same place 100 years later" clip, a city transformation or era transition in Blender, or a looping 3D background that changes.
 ---
 
 # time-shift-film
@@ -12,12 +12,12 @@ Pipeline: **plan.json** -> plan and camera check -> sketch (no Blender, seconds)
 ## Workflow
 
 1. **Check the machine.** Run `<this folder>/check_env.sh`. Fix what it lists. Blender is needed from step 6 on.
-2. **Ask only what matters**, if the user has not said: which place, which eras, how long, wide or tall. Good defaults: a canal, three eras, 10 seconds, 960x540.
+2. **Ask only what matters**, if the user has not said: which place, which eras, how long, wide or tall. Good defaults: a canal, three eras, 9 seconds, 768x432.
 3. **Start from an example.** `$T new my-film` copies the canal plan. `$T new my-film --like square` copies the loop.
 4. **Edit `plan.json`, then `$T check my-film`.** It lists every problem at once, with the field and a hint. It also flies the camera path and names anything the camera would touch, with the frame and the path point to move.
 5. **`$T sketch my-film` and Read the picture.** It takes seconds. Settle these here, not in renders:
    - Is the camera move calm, and does it end on the best view?
-   - Is each era on screen long enough to read, at least 1.5 seconds without a change?
+   - Is each era on screen long enough to read, about a second or more without a change?
    - Is something big close to the camera while it changes?
    - Does a boat, tree or lamp block the view?
 6. **`$T preview my-film` and Read the picture.** Small real renders. Judge light, haze and colour. Change `look` in each era, not the materials, first.
@@ -69,6 +69,7 @@ Rendering is Cycles on the CPU, always. There is no GPU or EEVEE switch.
 | Speckled or smeared shadows | Raise `render.samples` to 32 or 48 |
 | Everything pale | Lower `haze` in that era's `look` |
 | Too dark or too bright | `exposure` in that era's `look`, in steps of 0.3 |
+| `the camera is inside move-cart-e0-0` on a street | The camera is in a traffic lane. Set that vehicle to 0 in the era's `traffic`, or move the camera to the middle line |
 | A car or boat vanishes in view | Its open path ran out. Use a longer path or a lower `offset` |
 | Blender stopped with an error | The last lines are printed. Finished frames are safe |
 
