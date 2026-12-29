@@ -35,6 +35,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ./check_env.sh
 ```
 
+No `venv` on your system? `uv venv .venv && uv pip install --python .venv -r requirements.txt` does the same.
+
 | Needed | Why |
 |---|---|
 | Python 3.10 or newer | The command line |
